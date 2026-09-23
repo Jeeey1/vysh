@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="VYSH — produção audiovisual, conteúdo e direção criativa."
+    />
+    <title>VYSH — Portfólio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- =========================================================
+       SPLASH / ENTRADA
+       ========================================================= -->
+    <section class="splash" id="splash" aria-label="Entrada do portfólio">
+      <div class="glitch-field" aria-hidden="true">
+        <span class="glitch-line g1"></span>
+        <span class="glitch-line g2"></span>
+        <span class="glitch-line g3"></span>
+        <span class="glitch-block b1"></span>
+        <span class="glitch-block b2"></span>
+        <span class="glitch-block b3"></span>
+        <span class="glitch-block b4"></span>
+      </div>
+      <div class="noise" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <div class="splash-meta splash-meta--top">
+        VYSH / AUDIOVISUAL + CREATIVE
+      </div>
+      <div class="splash-meta splash-meta--left">SYSTEM 01 // READY</div>
+      <div class="splash-meta splash-meta--right">000 / ENTER</div>
+
+      <div class="splash-center">
+        <div class="button-stage" id="buttonStage">
+          <div class="button-aura"></div>
+          <button
+            class="chrome-button"
+            id="enterButton"
+            type="button"
+            aria-label="Entrar no portfólio"
+          >
+            <span class="chrome-image-wrap">
+              <img src="assets/vyshi-button.jpeg" alt="Botão cromado VYSH" />
+            </span>
+            <span class="button-glint button-glint--a"></span>
+            <span class="button-glint button-glint--b"></span>
+            <span class="button-edge-light"></span>
+          </button>
+        </div>
+        <div class="splash-prompt" id="splashPrompt">
+          <span>CLIQUE PARA COMEÇAR</span>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="splash-bottom">
+        <span>VISUAL / MOTION / STORY</span>
+        <span>© VYSH</span>
+      </div>
+    </section>
+
+    <main class="site" id="site">
+      <!-- 1 — BANNER -->
+      <section class="banner section-pad banner-f-main" id="banner">
+        <div class="banner-grid" aria-hidden="true"></div>
+        <div class="banner-noise" aria-hidden="true"></div>
+        <div class="banner-topline reveal-on-scroll">
+          <span>VYSH / PORTFÓLIO AUDIOVISUAL</span>
+          <span>01 — 05</span>
+        </div>
+
+        <div class="banner-main">
+          <div class="banner-copy">
+            <p class="eyebrow reveal-on-scroll">
+              PRODUÇÃO • DIREÇÃO • PRESENÇA
+            </p>
+            <h1
+              class="banner-title glitch-text reveal-on-scroll"
+              data-text="VYSH"
+            >
+              VYSH<br />
+            </h1>
+            <p class="banner-description reveal-on-scroll">
+              Conteúdo audiovisual pensado para prender o olhar, construir
+              identidade e transformar presença digital em experiência.
+            </p>
+          </div>
+
+          <div class="banner-mark reveal-on-scroll" aria-hidden="true">
+            <span>V</span>
+            <span>Y</span>
+            <span>S</span>
+            <span>H</span>
+          </div>
+        </div>
+
+        <div class="banner-footer reveal-on-scroll">
+          <span>DIRECTED / EDITED / DELIVERED</span>
+          <a href="#sobre">SCROLL TO DISCOVER ↓</a>
+        </div>
+      </section>
+
+      <!-- 2 — QUEM SOU EU / QUEM É A VYSH -->
+      <section class="about section-pad" id="sobre">
+        <div class="section-heading reveal-on-scroll">
+          <div>
+            <span class="section-num">02</span>
+            <h2>Quem sou eu / quem é a VYSH</h2>
+          </div>
+
+          <p>
+            Uma apresentação mais humana, preservando a linguagem visual bruta,
+            monocromática e editorial.
+          </p>
+        </div>
+
+        <div class="about-editorial">
+          <!-- FOTO -->
+          <div class="about-photo-wrap reveal-on-scroll">
+            <div class="organic-mirror-frame">
+              <!-- Moldura cromada externa -->
+              <div class="mirror-chrome-border" aria-hidden="true"></div>
+
+              <!-- Fotografia com recorte orgânico -->
+              <div class="organic-photo-container">
+                <img
+                  class="mirror-photo"
+                  src="assets/images/cliente.jpg"
+                  alt="Foto do cliente da VYSH"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.classList.add('is-placeholder');
+                  "
+                />
+
+                <!-- Placeholder caso a foto ainda não exista -->
+                <div class="photo-placeholder">
+                  <span>FOTO DO CLIENTE</span>
+                  <small>assets/images/cliente.jpg</small>
+                </div>
+
+                <!-- Camadas de glitch -->
+                <div
+                  class="glitch-layer glitch-layer--1"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="glitch-layer glitch-layer--2"
+                  aria-hidden="true"
+                ></div>
+
+                <!-- Scanlines -->
+                <div class="mirror-scanline" aria-hidden="true"></div>
+
+                <!-- Legenda -->
+                <div class="photo-caption">PORTRAIT / 001</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TEXTO -->
+          <div class="about-copy reveal-on-scroll">
+            <div class="about-kicker">01 — PERSONAL / 02 — STUDIO</div>
+
+            <h3>
+              EU SOU <span>VICTOR YOSHIMI</span>.<br />
+              A VYSH É A<br />
+              <em>MINHA LINGUAGEM.</em>
+            </h3>
+
+            <p class="about-lead">
+              Este é o espaço para o cliente contar, de forma direta, quem está
+              por trás da câmera e o que existe por trás da VYSH.
+            </p>
+
+            <p class="about-body">
+              Use este bloco para inserir a história, experiência, visão
+              criativa e posicionamento da marca.
+            </p>
+
+            <div class="about-signature">
+              <span>VYSH / CREATIVE STUDIO</span>
+              <strong>[ SUA ASSINATURA ]</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 — VÍDEOS -->
+      <section class="videos section-pad" id="videos">
+        <div class="section-heading reveal-on-scroll">
+          <div>
+            <span class="section-num">03</span>
+            <h2>Vídeos selecionados</h2>
+          </div>
+          <p>
+            Carrossel horizontal de leitura cinematográfica para destacar os
+            trabalhos escolhidos pelo cliente.
+          </p>
+        </div>
+
+        <div class="reel-toolbar reveal-on-scroll">
+          <div class="reel-counter">
+            <strong id="reelCurrent">01</strong><span>/</span
+            ><span id="reelTotal">04</span>
+          </div>
+          <div class="reel-progress"><span id="reelProgress"></span></div>
+          <div class="reel-controls">
+            <button
+              type="button"
+              class="reel-btn"
+              id="prevVideo"
+              aria-label="Vídeo anterior"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="reel-btn"
+              id="nextVideo"
+              aria-label="Próximo vídeo"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="reel-viewport reveal-on-scroll" id="reelViewport">
+          <div class="reel-track" id="reelTrack">
+            <article class="video-card is-active" data-index="0">
+              <div class="video-frame">
+                <div class="video-poster poster-one">
+                  <span class="poster-tag">FILME / 001</span>
+                  <strong>IMAGEM<br />EM MOVIMENTO</strong>
+                  <i>SUBSTITUA PELO VÍDEO 01</i>
+                </div>
+                <video
+                  class="portfolio-video"
+                  playsinline
+                  muted
+                  loop
+                  preload="metadata"
+                >
+                  <source src="assets/videos/video-01.mp4" type="video/mp4" />
+                </video>
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Reproduzir vídeo 01"
+                >
+                  PLAY ↗
+                </button>
+              </div>
+              <div class="video-meta">
+                <div>
+                  <span>01</span>
+                  <h3>[ PROJETO / CLIENTE ]</h3>
+                </div>
+                <p>Captação / direção / edição</p>
+              </div>
+            </article>
+
+            <article class="video-card" data-index="1">
+              <div class="video-frame">
+                <div class="video-poster poster-two">
+                  <span class="poster-tag">FILME / 002</span>
+                  <strong>RITMO<br />&amp; TEXTURA</strong>
+                  <i>SUBSTITUA PELO VÍDEO 02</i>
+                </div>
+                <video
+                  class="portfolio-video"
+                  playsinline
+                  muted
+                  loop
+                  preload="metadata"
+                >
+                  <source src="assets/videos/video-02.mp4" type="video/mp4" />
+                </video>
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Reproduzir vídeo 02"
+                >
+                  PLAY ↗
+                </button>
+              </div>
+              <div class="video-meta">
+                <div>
+                  <span>02</span>
+                  <h3>[ PROJETO / CLIENTE ]</h3>
+                </div>
+                <p>Conceito / captação / pós</p>
+              </div>
+            </article>
+
+            <article class="video-card" data-index="2">
+              <div class="video-frame">
+                <div class="video-poster poster-three">
+                  <span class="poster-tag">FILME / 003</span>
+                  <strong>NOISE<br />CONTROL</strong>
+                  <i>SUBSTITUA PELO VÍDEO 03</i>
+                </div>
+                <video
+                  class="portfolio-video"
+                  playsinline
+                  muted
+                  loop
+                  preload="metadata"
+                >
+                  <source src="assets/videos/video-03.mp4" type="video/mp4" />
+                </video>
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Reproduzir vídeo 03"
+                >
+                  PLAY ↗
+                </button>
+              </div>
+              <div class="video-meta">
+                <div>
+                  <span>03</span>
+                  <h3>[ PROJETO / CLIENTE ]</h3>
+                </div>
+                <p>Direção / edição / motion</p>
+              </div>
+            </article>
+
+            <article class="video-card" data-index="3">
+              <div class="video-frame">
+                <div class="video-poster poster-four">
+                  <span class="poster-tag">FILME / 004</span>
+                  <strong>RAW<br />STORY</strong>
+                  <i>SUBSTITUA PELO VÍDEO 04</i>
+                </div>
+                <video
+                  class="portfolio-video"
+                  playsinline
+                  muted
+                  loop
+                  preload="metadata"
+                >
+                  <source src="assets/videos/video-04.mp4" type="video/mp4" />
+                </video>
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Reproduzir vídeo 04"
+                >
+                  PLAY ↗
+                </button>
+              </div>
+              <div class="video-meta">
+                <div>
+                  <span>04</span>
+                  <h3>[ PROJETO / CLIENTE ]</h3>
+                </div>
+                <p>Social / campanha / filme</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="reel-note reveal-on-scroll">
+          <span>ARRASTE / USE AS SETAS</span>
+          <span>SELECTED WORKS / 04</span>
+        </div>
+      </section>
+
+      <!-- 4 — CONTATOS -->
+      <section class="contact section-pad" id="contato">
+        <div class="contact-grid"></div>
+        <div class="section-heading contact-heading reveal-on-scroll">
+          <div>
+            <span class="section-num">04</span>
+            <h2>Meios de contato</h2>
+          </div>
+          <p>
+            Três entradas diretas, sem formulário intermediário: escolha o canal
+            e comece a conversa.
+          </p>
+        </div>
+
+        <div class="contact-intro reveal-on-scroll">
+          <h3>VAMOS<br /><em>CRIAR.</em></h3>
+          <p>
+            Substitua os placeholders abaixo pelos canais oficiais do cliente.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <a
+            class="contact-card reveal-on-scroll"
+            href="https://instagram.com/SEU_INSTAGRAM"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contact-num">01</span>
+            <span class="contact-type">INSTAGRAM</span>
+            <strong>@SEU_INSTAGRAM</strong>
+            <span class="contact-arrow">↗</span>
+          </a>
+          <a
+            class="contact-card reveal-on-scroll"
+            href="https://wa.me/5500000000000"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contact-num">02</span>
+            <span class="contact-type">WHATSAPP</span>
+            <strong>+55 (00) 00000-0000</strong>
+            <span class="contact-arrow">↗</span>
+          </a>
+          <a
+            class="contact-card reveal-on-scroll"
+            href="mailto:vysh.produtoramarketing@gmail.com"
+          >
+            <span class="contact-num">03</span>
+            <span class="contact-type">E-MAIL</span>
+            <strong>vysh.produtoramarketing@gmail.com</strong>
+            <span class="contact-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5 — ÚLTIMO VÍDEO DO INSTAGRAM / JORNAL -->
+      <section class="news section-pad" id="noticia">
+        <div class="news-masthead reveal-on-scroll">
+          <div class="news-title-row">
+            <span class="news-rule"></span>
+            <span class="news-mini">THE VYSH DAILY</span>
+            <span class="news-rule"></span>
+          </div>
+          <h2>ÚLTIMAS<br /><span>NOTÍCIAS</span></h2>
+          <div class="news-dateline">
+            <span>EDIÇÃO DIGITAL</span>
+            <span>VOL. 01 / VYSH</span>
+            <span>ATUALIZAÇÃO / INSTAGRAM</span>
+          </div>
+        </div>
+
+        <div class="news-paper reveal-on-scroll">
+          <div class="news-column news-column--left">
+            <div class="news-kicker">EM DESTAQUE</div>
+            <h3>O ÚLTIMO<br />FRAME DO FEED</h3>
+            <p>
+              Use esta área para apresentar o vídeo mais recente publicado no
+              Instagram. O tratamento visual segue a estética de uma página de
+              jornal antigo, criando contraste com o restante do portfólio.
+            </p>
+            <div class="news-byline">VYSH / SOCIAL DESK</div>
+          </div>
+
+          <div class="news-video-wrap">
+            <div class="news-video-label">LATEST / 001</div>
+            <div class="instagram-placeholder" id="instagramLatest">
+              <div class="instagram-grid-mark" aria-hidden="true"></div>
+              <span>ÚLTIMO VÍDEO DO INSTAGRAM</span>
+              <small>Substitua o link no arquivo <b>script.js</b>.</small>
+            </div>
+            <!--
+            Quando o link real estiver disponível, o script cria o iframe/embed aqui.
+            Por privacidade e compatibilidade, o link não é inventado.
+          --></div>
+
+          <aside class="news-column news-column--right">
+            <div class="news-side-label">NOTA DE REDAÇÃO</div>
+            <strong>01</strong>
+            <p>
+              Um recorte curto do último conteúdo publicado pode funcionar aqui
+              como manchete, chamada ou contexto de campanha.
+            </p>
+            <a
+              href="https://instagram.com/SEU_INSTAGRAM"
+              target="_blank"
+              rel="noopener"
+              >VER FEED COMPLETO ↗</a
+            >
+          </aside>
+        </div>
+
+        <div class="news-footer reveal-on-scroll">
+          <span>VYSH DAILY / DIGITAL EDITION</span>
+          <span>© VYSH</span>
+          <a href="#top">VOLTAR AO TOPO ↑</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
