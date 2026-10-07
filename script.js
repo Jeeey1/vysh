@@ -83,7 +83,7 @@ function initReveal() {
 }
 
 /* ---------------------------------------------------------
-   Video carousel — modern horizontal reel
+   Video carousel — vertical reels / 9:16
    --------------------------------------------------------- */
 const reelViewport = document.getElementById('reelViewport');
 const reelTrack = document.getElementById('reelTrack');

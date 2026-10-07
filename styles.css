@@ -9,9 +9,9 @@
   --paper-ink: #151515;
   --chrome: #b8b8b8;
   --content: min(1240px, calc(100vw - 48px));
-  --mono: "Courier Prime", "Courier New", monospace;
+  --mono: "Special Elite", "Courier Prime", "Courier New", monospace;
   --system:
-    "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "Special Elite", "Courier Prime", "Courier New", monospace;
 }
 
 * {
@@ -26,6 +26,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--system);
+  font-weight: 400;
   overflow-x: hidden;
   cursor: none;
 }
@@ -529,7 +530,8 @@ body.site-ready .site {
 .banner-title {
   margin: 0;
   font: 700 clamp(72px, 12.5vw, 184px)/0.78 var(--mono);
-  letter-spacing: -0.08em;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
 }
 .banner-title em,
@@ -593,8 +595,8 @@ body.site-ready .site {
 }
 .section-heading h2 {
   margin: 0;
-  font: 700 clamp(28px, 4vw, 54px)/1 var(--mono);
-  letter-spacing: -0.04em;
+  font: 700 clamp(30px, 4.2vw, 58px)/0.96 var(--mono);
+  letter-spacing: -0.025em;
   text-transform: uppercase;
 }
 .section-num {
@@ -1000,7 +1002,8 @@ body.site-ready .site {
 
   font: 700 clamp(50px, 7.2vw, 95px) / 0.82 var(--mono);
 
-  letter-spacing: -0.075em;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
 }
 
@@ -1115,6 +1118,8 @@ body.site-ready .site {
 }
 .reel-viewport {
   overflow: hidden;
+  max-width: 440px;
+  margin-inline: auto;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -1128,12 +1133,12 @@ body.site-ready .site {
   will-change: transform;
 }
 .video-card {
-  flex: 0 0 min(78vw, 920px);
+  flex: 0 0 min(34vw, 420px);
   min-width: 0;
 }
 .video-frame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: #060606;
@@ -1358,7 +1363,8 @@ body.site-ready .site {
 .contact-intro h3 {
   margin: 0;
   font: 700 clamp(68px, 12vw, 160px)/0.77 var(--mono);
-  letter-spacing: -0.075em;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
 }
 .contact-intro p {
@@ -1453,7 +1459,8 @@ body.site-ready .site {
   margin: 20px 0 12px;
   text-align: center;
   font: 700 clamp(72px, 12vw, 170px)/0.73 var(--mono);
-  letter-spacing: -0.08em;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
   color: var(--paper);
 }
@@ -1505,7 +1512,7 @@ body.site-ready .site {
 .news-column--left h3 {
   margin: 30px 0 20px;
   font: 700 clamp(36px, 4vw, 60px)/0.84 var(--mono);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 .news-column--left p,
@@ -2000,7 +2007,7 @@ body.site-ready .site {
     gap: 10px;
   }
   .video-card {
-    flex-basis: 88vw;
+    flex-basis: min(82vw, 420px);
   }
   .video-poster strong {
     font-size: 12vw;
