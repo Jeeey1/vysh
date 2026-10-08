@@ -5,13 +5,13 @@
   --dark-muted: #4b4b4b;
   --line: rgba(255, 255, 255, 0.14);
   --soft-line: rgba(255, 255, 255, 0.065);
+  --bordo: #720403;
   --paper: #dad8d0;
   --paper-ink: #151515;
   --chrome: #b8b8b8;
   --content: min(1240px, calc(100vw - 48px));
   --mono: "Special Elite", "Courier Prime", "Courier New", monospace;
-  --system:
-    "Special Elite", "Courier Prime", "Courier New", monospace;
+  --system: "Special Elite", "Courier Prime", "Courier New", monospace;
 }
 
 * {
@@ -663,13 +663,17 @@ body.site-ready .site {
 
   box-shadow:
     0 15px 35px rgba(0, 0, 0, 0.6),
-    inset 0 0 15px rgba(255, 255, 255, 0.3);
+    inset 0 0 15px var(--bordo);
 
   filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
 
   z-index: 1;
 
   animation: organicMorph 12s ease-in-out infinite alternate;
+}
+
+.span-vysh {
+  color: var(--bordo) !important;
 }
 
 /* Foto com recorte orgânico */
@@ -685,7 +689,7 @@ body.site-ready .site {
 
   border-radius: 60% 40% 45% 55% / 50% 50% 50% 50%;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--bordo);
 
   z-index: 2;
 
@@ -798,13 +802,13 @@ body.site-ready .site {
   background-image: url("assets/images/cliente.jpg");
 }
 
-.organic-mirror-frame:hover .glitch-layer--1 {
+.organic-mirror-frame.is-glitching .glitch-layer--1 {
   animation: organicGlitch1 0.3s steps(2) infinite;
 
   opacity: 0.6;
 }
 
-.organic-mirror-frame:hover .glitch-layer--2 {
+.organic-mirror-frame.is-glitching .glitch-layer--2 {
   animation: organicGlitch2 0.25s steps(2) infinite;
 
   opacity: 0.4;
@@ -991,7 +995,7 @@ body.site-ready .site {
 }
 
 .about-kicker {
-  color: #555;
+  color: #fff;
   font-size: 9px;
   letter-spacing: 0.18em;
   margin-bottom: 28px;
@@ -999,6 +1003,7 @@ body.site-ready .site {
 
 .about-copy h3 {
   margin: 0;
+  color: #555;
 
   font: 700 clamp(50px, 7.2vw, 95px) / 0.82 var(--mono);
 
@@ -1008,7 +1013,7 @@ body.site-ready .site {
 }
 
 .about-copy h3 span {
-  color: #777;
+  color: #fff;
 }
 
 .about-lead {
@@ -1118,7 +1123,8 @@ body.site-ready .site {
 }
 .reel-viewport {
   overflow: hidden;
-  max-width: 440px;
+  width: 100%;
+  max-width: none;
   margin-inline: auto;
   cursor: grab;
   touch-action: pan-y;
@@ -1133,7 +1139,7 @@ body.site-ready .site {
   will-change: transform;
 }
 .video-card {
-  flex: 0 0 min(34vw, 420px);
+  flex: 0 0 clamp(220px, 24vw, 300px);
   min-width: 0;
 }
 .video-frame {
@@ -1148,6 +1154,7 @@ body.site-ready .site {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 3;
   background: linear-gradient(
     120deg,
     transparent 20%,
@@ -1156,140 +1163,64 @@ body.site-ready .site {
   );
   mix-blend-mode: screen;
 }
-.video-poster {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 18px;
-  overflow: hidden;
-  transition:
-    opacity 0.35s ease,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.video-card.is-playing .video-poster {
-  opacity: 0;
-  transform: scale(1.03);
-  pointer-events: none;
-}
-.video-poster::before,
-.video-poster::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-.video-poster::before {
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 70% 30%,
-      rgba(255, 255, 255, 0.18),
-      transparent 22%
-    ),
-    linear-gradient(
-      125deg,
-      transparent 32%,
-      rgba(255, 255, 255, 0.06),
-      transparent 60%
-    );
-}
-.video-poster::after {
-  inset: 13% 18%;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  transform: rotate(-3deg);
-}
-.poster-one {
-  background: radial-gradient(
-    circle at 50% 48%,
-    #d7d7d7 0 7%,
-    #555 13%,
-    #191919 30%,
-    #040404 68%
-  );
-}
-.poster-two {
-  background: linear-gradient(
-    115deg,
-    #050505 0 34%,
-    #777 34% 35%,
-    #111 35% 53%,
-    #d3d3d3 53% 56%,
-    #0a0a0a 56%
-  );
-}
-.poster-three {
-  background: linear-gradient(
-    120deg,
-    #070707,
-    #202020 48%,
-    #060606 49%,
-    #111 72%,
-    #d7d7d7 73%
-  );
-}
-.poster-four {
-  background: radial-gradient(
-    circle at 66% 40%,
-    #eee,
-    #888 9%,
-    #232323 24%,
-    #080808 62%
-  );
-}
-.poster-tag {
-  position: relative;
-  z-index: 2;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 0.18em;
-}
-.video-poster strong {
-  position: relative;
-  z-index: 2;
-  font: 700 clamp(40px, 7vw, 92px)/0.82 var(--mono);
-  letter-spacing: -0.07em;
-  text-transform: uppercase;
-}
-.video-poster i {
-  position: relative;
-  z-index: 2;
-  font-style: normal;
-  font-size: 8px;
-  letter-spacing: 0.2em;
-  color: #737373;
-}
 .portfolio-video {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   background: #000;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.video-card.is-playing .portfolio-video {
   opacity: 1;
 }
+/* Botão de play/pause — sempre visível e clicável */
 .video-play {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  top: 50%;
+  left: 50%;
   z-index: 6;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(0, 0, 0, 0.65);
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
   color: #fff;
-  padding: 11px 15px;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
   cursor: none;
   backdrop-filter: blur(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
 }
-.video-card.is-playing .video-play {
-  background: #fff;
+
+.video-play:hover {
+  background: rgba(255, 255, 255, 0.92);
   color: #000;
+  transform: translate(-50%, -50%) scale(1.05);
 }
+
+/* Quando o vídeo está tocando, o botão fica translúcido mas continua clicável */
+.video-card.is-playing .video-play {
+  opacity: 0.35;
+}
+
+.video-card.is-playing .video-play:hover {
+  opacity: 1;
+}
+
+.video-play:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
 .video-meta {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -1324,6 +1255,88 @@ body.site-ready .site {
   color: #515151;
   font-size: 8px;
   letter-spacing: 0.18em;
+}
+
+/* Botão de play/pause que fica visível quando o vídeo está pausado */
+.video-card:not(.is-playing) .video-play {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Botão de mute/volume */
+.video-mute {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 7;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: none;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.video-mute:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+  transform: scale(1.05);
+}
+
+.video-mute.is-muted {
+  opacity: 0.6;
+}
+
+/* Garantir que o vídeo não capture eventos quando o play button está visível */
+.video-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #060606;
+}
+
+.video-frame .portfolio-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  opacity: 1;
+  z-index: 1;
+}
+
+/* O botão de play fica acima do vídeo */
+.video-play {
+  z-index: 6;
+}
+
+/* O botão de mute fica acima do vídeo */
+.video-mute {
+  z-index: 7;
+}
+
+.video-mute .icon-unmuted {
+  display: none;
+}
+.video-mute:not(.is-muted) .icon-muted {
+  display: none;
+}
+.video-mute:not(.is-muted) .icon-unmuted {
+  display: inline-block;
 }
 
 /* =========================================================
@@ -1456,10 +1469,10 @@ body.site-ready .site {
   letter-spacing: 0.22em;
 }
 .news-masthead h2 {
-  margin: 20px 0 12px;
+  margin: 55px 10px 10px 30px;
   text-align: center;
-  font: 700 clamp(72px, 12vw, 170px)/0.73 var(--mono);
-  letter-spacing: -0.04em;
+  font: 500 clamp(72px, 12vw, 170px)/0.73 var(--mono);
+  /* letter-spacing: -0.04em; */
   text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
   color: var(--paper);
@@ -1658,11 +1671,11 @@ body.site-ready .site {
   transform: translate(-1px, 0);
   clip-path: polygon(0 66%, 100% 66%, 100% 72%, 0 72%);
 }
-.glitch-text:hover::before {
+.glitch-text.is-glitching::before {
   animation: heroGlitch 0.26s steps(2) infinite;
   opacity: 0.7;
 }
-.glitch-text:hover::after {
+.glitch-text.is-glitching::after {
   animation: heroGlitch2 0.19s steps(2) infinite;
   opacity: 0.55;
 }
@@ -2007,10 +2020,7 @@ body.site-ready .site {
     gap: 10px;
   }
   .video-card {
-    flex-basis: min(82vw, 420px);
-  }
-  .video-poster strong {
-    font-size: 12vw;
+    flex-basis: min(72vw, 320px);
   }
   .video-meta {
     grid-template-columns: 1fr;

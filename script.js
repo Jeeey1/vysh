@@ -2,47 +2,48 @@
    VYSH PORTFOLIO — interaction layer
    ========================================================= */
 
-const splash = document.getElementById('splash');
-const enterButton = document.getElementById('enterButton');
-const splashPrompt = document.getElementById('splashPrompt');
+const splash = document.getElementById("splash");
+const enterButton = document.getElementById("enterButton");
+const splashPrompt = document.getElementById("splashPrompt");
 let entered = false;
 
 function launchPortfolio() {
   if (entered) return;
   entered = true;
 
-  enterButton.classList.add('is-clicked');
-  splash.classList.add('is-launching');
-  splashPrompt.style.opacity = '0';
-  splashPrompt.style.transform = 'translateY(10px)';
+  enterButton.classList.add("is-clicked");
+  splash.classList.add("is-launching");
+  splashPrompt.style.opacity = "0";
+  splashPrompt.style.transform = "translateY(10px)";
 
-  window.setTimeout(() => enterButton.classList.remove('is-clicked'), 240);
-  document.body.classList.add('transitioning');
+  window.setTimeout(() => enterButton.classList.remove("is-clicked"), 240);
+  document.body.classList.add("transitioning");
 
   window.setTimeout(() => {
-    document.body.classList.add('site-ready');
-    splash.setAttribute('aria-hidden', 'true');
+    document.body.classList.add("site-ready");
+    splash.setAttribute("aria-hidden", "true");
   }, 280);
 
   window.setTimeout(() => {
     splash.remove();
-    document.body.classList.remove('transitioning');
+    document.body.classList.remove("transitioning");
     initReveal();
+    initAutomaticGlitches();
   }, 1050);
 }
 
-enterButton?.addEventListener('click', launchPortfolio);
+enterButton?.addEventListener("click", launchPortfolio);
 
 /* ---------------------------------------------------------
    Custom cursor — used throughout the portfolio, not splash tilt
    --------------------------------------------------------- */
-const cursor = document.querySelector('.cursor');
-const ring = document.querySelector('.cursor-ring');
+const cursor = document.querySelector(".cursor");
+const ring = document.querySelector(".cursor-ring");
 
-if (window.matchMedia('(pointer:fine)').matches) {
-  document.body.classList.add('cursor-ready');
+if (window.matchMedia("(pointer:fine)").matches) {
+  document.body.classList.add("cursor-ready");
 
-  window.addEventListener('pointermove', (event) => {
+  window.addEventListener("pointermove", (event) => {
     if (!cursor || !ring) return;
     cursor.style.left = `${event.clientX}px`;
     cursor.style.top = `${event.clientY}px`;
@@ -50,15 +51,15 @@ if (window.matchMedia('(pointer:fine)').matches) {
     ring.style.top = `${event.clientY}px`;
   });
 
-  document.addEventListener('pointerover', (event) => {
-    if (event.target.closest('a, button, .video-card, .contact-card')) {
-      document.body.classList.add('cursor-link');
+  document.addEventListener("pointerover", (event) => {
+    if (event.target.closest("a, button, .video-card, .contact-card")) {
+      document.body.classList.add("cursor-link");
     }
   });
 
-  document.addEventListener('pointerout', (event) => {
-    if (event.target.closest('a, button, .video-card, .contact-card')) {
-      document.body.classList.remove('cursor-link');
+  document.addEventListener("pointerout", (event) => {
+    if (event.target.closest("a, button, .video-card, .contact-card")) {
+      document.body.classList.remove("cursor-link");
     }
   });
 }
@@ -67,75 +68,143 @@ if (window.matchMedia('(pointer:fine)').matches) {
    Scroll reveal
    --------------------------------------------------------- */
 function initReveal() {
-  const items = document.querySelectorAll('.reveal-on-scroll');
+  const items = document.querySelectorAll(".reveal-on-scroll");
   if (!items.length) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+  );
 
   items.forEach((item) => observer.observe(item));
 }
 
 /* ---------------------------------------------------------
-   Video carousel — vertical reels / 9:16
+   Automatic glitch triggers
    --------------------------------------------------------- */
-const reelViewport = document.getElementById('reelViewport');
-const reelTrack = document.getElementById('reelTrack');
-const reelCards = [...document.querySelectorAll('.video-card')];
-const previousVideo = document.getElementById('prevVideo');
-const nextVideo = document.getElementById('nextVideo');
-const reelCurrent = document.getElementById('reelCurrent');
-const reelTotal = document.getElementById('reelTotal');
-const reelProgress = document.getElementById('reelProgress');
+function initAutomaticGlitches() {
+  const glitchTargets = document.querySelectorAll(
+    ".glitch-text, .organic-mirror-frame",
+  );
+
+  if (!glitchTargets.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-glitching", entry.isIntersecting);
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -8% 0px",
+    },
+  );
+
+  glitchTargets.forEach((target) => observer.observe(target));
+}
+
+/* ---------------------------------------------------------
+   Video carousel — horizontal reels / 9:16
+   --------------------------------------------------------- */
+const reelViewport = document.getElementById("reelViewport");
+const reelTrack = document.getElementById("reelTrack");
+const reelCards = [...document.querySelectorAll(".video-card")];
+const previousVideo = document.getElementById("prevVideo");
+const nextVideo = document.getElementById("nextVideo");
+const reelCurrent = document.getElementById("reelCurrent");
+const reelTotal = document.getElementById("reelTotal");
+const reelProgress = document.getElementById("reelProgress");
 
 let activeVideoIndex = 0;
 let dragStartX = 0;
 let dragDeltaX = 0;
 let dragging = false;
 
-if (reelTotal) reelTotal.textContent = String(reelCards.length).padStart(2, '0');
+if (reelTotal)
+  reelTotal.textContent = String(reelCards.length).padStart(2, "0");
 
 function getCardStep() {
   const firstCard = reelCards[0];
-  if (!firstCard) return 0;
+  if (!firstCard || !reelTrack) return 0;
   const style = window.getComputedStyle(reelTrack);
   const gap = parseFloat(style.gap) || 0;
   return firstCard.getBoundingClientRect().width + gap;
 }
 
+function setVideoButtonState(card, isPlaying) {
+  const playButton = card.querySelector(".video-play");
+  card.classList.toggle("is-playing", isPlaying);
+
+  if (playButton) {
+    playButton.textContent = isPlaying ? "❚❚" : "▶";
+    playButton.setAttribute(
+      "aria-label",
+      isPlaying
+        ? "Pausar vídeo"
+        : `Reproduzir vídeo ${Number(card.dataset.index || 0) + 1}`,
+    );
+  }
+}
+
+function setMuteButtonState(card, isMuted) {
+  const muteButton = card.querySelector(".video-mute");
+  if (!muteButton) return;
+
+  muteButton.classList.toggle("is-muted", isMuted);
+  muteButton.setAttribute(
+    "aria-label",
+    isMuted ? "Ativar som" : "Desativar som",
+  );
+  muteButton.setAttribute("title", isMuted ? "Ativar som" : "Desativar som");
+}
+
+function pauseCard(card) {
+  const video = card.querySelector(".portfolio-video");
+  if (!video) return;
+  video.pause();
+  setVideoButtonState(card, false);
+}
+
 function syncVideoState() {
   reelCards.forEach((card, index) => {
-    const video = card.querySelector('.portfolio-video');
-    const playButton = card.querySelector('.video-play');
-    const poster = card.querySelector('.video-poster');
     const isActive = index === activeVideoIndex;
-
-    card.classList.toggle('is-active', isActive);
-    if (!video) return;
+    card.classList.toggle("is-active", isActive);
 
     if (!isActive) {
-      video.pause();
-      card.classList.remove('is-playing');
-      if (playButton) playButton.textContent = 'PLAY ↗';
-      return;
+      pauseCard(card);
     }
-
-    if (poster) poster.style.display = 'flex';
   });
+}
+
+function getMaxTrackOffset() {
+  if (!reelTrack || !reelViewport) return 0;
+  return Math.max(0, reelTrack.scrollWidth - reelViewport.clientWidth);
 }
 
 function updateReel() {
   if (!reelTrack) return;
+
   const step = getCardStep();
-  reelTrack.style.transform = `translate3d(${-activeVideoIndex * step}px, 0, 0)`;
-  if (reelCurrent) reelCurrent.textContent = String(activeVideoIndex + 1).padStart(2, '0');
-  if (reelProgress) reelProgress.style.width = `${((activeVideoIndex + 1) / reelCards.length) * 100}%`;
+  const targetOffset = Math.min(activeVideoIndex * step, getMaxTrackOffset());
+
+  reelTrack.style.transform = `translate3d(${-targetOffset}px, 0, 0)`;
+
+  if (reelCurrent) {
+    reelCurrent.textContent = String(activeVideoIndex + 1).padStart(2, "0");
+  }
+
+  if (reelProgress) {
+    reelProgress.style.width = `${((activeVideoIndex + 1) / reelCards.length) * 100}%`;
+  }
+
   syncVideoState();
 }
 
@@ -145,66 +214,128 @@ function goToVideo(index) {
   updateReel();
 }
 
-previousVideo?.addEventListener('click', () => goToVideo(activeVideoIndex - 1));
-nextVideo?.addEventListener('click', () => goToVideo(activeVideoIndex + 1));
+async function toggleVideo(card) {
+  const video = card.querySelector(".portfolio-video");
+  if (!video) return;
+
+  const index = Number(card.dataset.index || 0);
+
+  if (index !== activeVideoIndex) {
+    goToVideo(index);
+  }
+
+  if (video.paused) {
+    // Pausa TODOS os outros vídeos antes de dar play neste
+    reelCards.forEach((otherCard) => {
+      if (otherCard === card) return;
+      const otherVideo = otherCard.querySelector(".portfolio-video");
+      if (otherVideo && !otherVideo.paused) {
+        otherVideo.pause();
+        setVideoButtonState(otherCard, false);
+      }
+    });
+
+    try {
+      await video.play();
+      setVideoButtonState(card, true);
+    } catch (error) {
+      setVideoButtonState(card, false);
+      console.warn("Não foi possível reproduzir o vídeo.", error);
+    }
+  } else {
+    video.pause();
+    setVideoButtonState(card, false);
+  }
+}
+
+function toggleMute(card) {
+  const video = card.querySelector(".portfolio-video");
+  if (!video) return;
+
+  video.muted = !video.muted;
+  setMuteButtonState(card, video.muted);
+}
+
+previousVideo?.addEventListener("click", () => goToVideo(activeVideoIndex - 1));
+nextVideo?.addEventListener("click", () => goToVideo(activeVideoIndex + 1));
 
 reelCards.forEach((card) => {
-  const playButton = card.querySelector('.video-play');
-  const video = card.querySelector('.portfolio-video');
+  const playButton = card.querySelector(".video-play");
+  const muteButton = card.querySelector(".video-mute");
+  const video = card.querySelector(".portfolio-video");
 
-  playButton?.addEventListener('click', () => {
-    const index = Number(card.dataset.index || 0);
-    goToVideo(index);
-    if (!video) return;
+  // Inicializa o estado do botão de mute
+  if (video) {
+    video.muted = true;
+    setMuteButtonState(card, true);
+  }
 
-    if (video.paused) {
-      video.play().then(() => {
-        card.classList.add('is-playing');
-        playButton.textContent = 'PAUSE ||';
-      }).catch(() => {
-        // The local video file may not exist yet; the styled poster remains visible.
-      });
-    } else {
-      video.pause();
-      card.classList.remove('is-playing');
-      playButton.textContent = 'PLAY ↗';
-    }
+  // Botão de play/pause — sempre funcional
+  playButton?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleVideo(card);
   });
 
-  video?.addEventListener('ended', () => {
-    card.classList.remove('is-playing');
-    if (playButton) playButton.textContent = 'PLAY ↗';
+  // Botão de mute/volume
+  muteButton?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleMute(card);
+  });
+
+  // Clique direto no vídeo também alterna play/pause
+  video?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (dragging) return;
+    toggleVideo(card);
+  });
+
+  video?.addEventListener("play", () => setVideoButtonState(card, true));
+  video?.addEventListener("pause", () => setVideoButtonState(card, false));
+  video?.addEventListener("ended", () => setVideoButtonState(card, false));
+  video?.addEventListener("volumechange", () => {
+    setMuteButtonState(card, video.muted);
   });
 });
 
-reelViewport?.addEventListener('pointerdown', (event) => {
+reelViewport?.addEventListener("pointerdown", (event) => {
+  // Ignora se o clique foi em um botão
+  if (
+    event.target.closest(".video-play") ||
+    event.target.closest(".video-mute")
+  ) {
+    return;
+  }
+
   dragging = true;
   dragStartX = event.clientX;
   dragDeltaX = 0;
-  reelViewport.classList.add('is-dragging');
-  reelViewport.setPointerCapture?.(event.pointerId);
+
+  reelViewport.classList.add("is-dragging");
 });
 
-reelViewport?.addEventListener('pointermove', (event) => {
+reelViewport?.addEventListener("pointermove", (event) => {
   if (!dragging) return;
   dragDeltaX = event.clientX - dragStartX;
 });
 
 function endDrag() {
   if (!dragging) return;
-  dragging = false;
-  reelViewport.classList.remove('is-dragging');
 
-  if (Math.abs(dragDeltaX) > 60) {
+  const didSwipe = Math.abs(dragDeltaX) > 60;
+
+  dragging = false;
+  reelViewport.classList.remove("is-dragging");
+
+  if (didSwipe) {
     goToVideo(activeVideoIndex + (dragDeltaX < 0 ? 1 : -1));
-  } else {
-    updateReel();
   }
 }
 
-reelViewport?.addEventListener('pointerup', endDrag);
-reelViewport?.addEventListener('pointercancel', endDrag);
-window.addEventListener('resize', updateReel);
+reelViewport?.addEventListener("pointerup", endDrag);
+reelViewport?.addEventListener("pointercancel", endDrag);
+window.addEventListener("resize", updateReel);
 
 /* ---------------------------------------------------------
    Latest Instagram post
@@ -215,19 +346,19 @@ window.addEventListener('resize', updateReel);
    O site não inventa um post real. Enquanto estiver vazio, o jornal mostra
    o módulo editorial de reserva.
    --------------------------------------------------------- */
-const INSTAGRAM_LATEST_URL = '';
+const INSTAGRAM_LATEST_URL = "";
 
 function renderInstagramLatest() {
-  const target = document.getElementById('instagramLatest');
+  const target = document.getElementById("instagramLatest");
   if (!target || !INSTAGRAM_LATEST_URL) return;
 
-  const embed = document.createElement('iframe');
-  embed.className = 'instagram-embed';
-  embed.title = 'Último vídeo do Instagram';
-  embed.loading = 'lazy';
-  embed.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
-  embed.src = `${INSTAGRAM_LATEST_URL.replace(/\/$/, '')}/embed/`;
-  target.innerHTML = '';
+  const embed = document.createElement("iframe");
+  embed.className = "instagram-embed";
+  embed.title = "Último vídeo do Instagram";
+  embed.loading = "lazy";
+  embed.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+  embed.src = `${INSTAGRAM_LATEST_URL.replace(/\/$/, "")}/embed/`;
+  target.innerHTML = "";
   target.appendChild(embed);
 }
 
@@ -236,9 +367,8 @@ renderInstagramLatest();
 /* ---------------------------------------------------------
    Initial state
    --------------------------------------------------------- */
-window.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('js-ready');
-  // The splash stays until the chrome key is clicked.
-  // The first reveal is intentionally delayed until launch.
+window.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("js-ready");
+  // Video cards remain paused until the user explicitly starts one.
   updateReel();
 });

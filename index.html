@@ -9,6 +9,7 @@
       content="VYSH — produção audiovisual, conteúdo e direção criativa."
     />
     <title>VYSH — Portfólio</title>
+    <link rel="stylesheet" href="assets/FontAwesome/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -176,9 +177,12 @@
             <div class="about-kicker">01 — PERSONAL / 02 — STUDIO</div>
 
             <h3>
-              EU SOU <span>VICTOR YOSHIMI</span>.<br />
-              A VYSH É A<br />
-              <em>MINHA LINGUAGEM.</em>
+              EU SOU <span>VICTOR YOSHIMI</span>
+              <span class="span-vysh">.</span>
+              <br />
+              <br />
+              A <span class="span-vysh">VYSH</span> É A<br />
+              <span>MINHA LINGUAGEM.</span>
             </h3>
 
             <p class="about-lead">
@@ -242,15 +246,9 @@
           <div class="reel-track" id="reelTrack">
             <article class="video-card is-active" data-index="0">
               <div class="video-frame">
-                <div class="video-poster poster-one">
-                  <span class="poster-tag">FILME / 001</span>
-                  <strong>IMAGEM<br />EM MOVIMENTO</strong>
-                  <i>REEL / RETRATO + GLITCH</i>
-                </div>
                 <video
                   class="portfolio-video"
                   playsinline
-                  muted
                   loop
                   preload="metadata"
                 >
@@ -263,6 +261,15 @@
                 >
                   PLAY ↗
                 </button>
+                <button
+                  class="video-mute"
+                  type="button"
+                  aria-label="Ativar som"
+                  title="Ativar som"
+                >
+                  <i class="fa-solid fa-volume-xmark icon-muted"></i>
+                  <i class="fa-solid fa-volume-high icon-unmuted"></i>
+                </button>
               </div>
               <div class="video-meta">
                 <div>
@@ -273,17 +280,11 @@
               </div>
             </article>
 
-            <article class="video-card" data-index="1">
+            <article class="video-card is-active" data-index="0">
               <div class="video-frame">
-                <div class="video-poster poster-two">
-                  <span class="poster-tag">FILME / 002</span>
-                  <strong>RITMO<br />&amp; TEXTURA</strong>
-                  <i>REEL / CHROME + MOTION</i>
-                </div>
                 <video
                   class="portfolio-video"
                   playsinline
-                  muted
                   loop
                   preload="metadata"
                 >
@@ -292,31 +293,34 @@
                 <button
                   class="video-play"
                   type="button"
-                  aria-label="Reproduzir vídeo 02"
+                  aria-label="Reproduzir vídeo 01"
                 >
                   PLAY ↗
+                </button>
+                <button
+                  class="video-mute"
+                  type="button"
+                  aria-label="Ativar som"
+                  title="Ativar som"
+                >
+                  <i class="fa-solid fa-volume-xmark icon-muted"></i>
+                  <i class="fa-solid fa-volume-high icon-unmuted"></i>
                 </button>
               </div>
               <div class="video-meta">
                 <div>
-                  <span>02</span>
-                  <h3>CHROME STUDY / VYSH</h3>
+                  <span>01</span>
+                  <h3>PORTRAIT / VYSH</h3>
                 </div>
-                <p>Direção de arte / motion</p>
+                <p>Direção / captação / edição</p>
               </div>
             </article>
 
-            <article class="video-card" data-index="2">
+            <article class="video-card is-active" data-index="0">
               <div class="video-frame">
-                <div class="video-poster poster-three">
-                  <span class="poster-tag">FILME / 003</span>
-                  <strong>NOISE<br />CONTROL</strong>
-                  <i>REEL / RITMO + TEXTURA</i>
-                </div>
                 <video
                   class="portfolio-video"
                   playsinline
-                  muted
                   loop
                   preload="metadata"
                 >
@@ -325,31 +329,34 @@
                 <button
                   class="video-play"
                   type="button"
-                  aria-label="Reproduzir vídeo 03"
+                  aria-label="Reproduzir vídeo 01"
                 >
                   PLAY ↗
+                </button>
+                <button
+                  class="video-mute"
+                  type="button"
+                  aria-label="Ativar som"
+                  title="Ativar som"
+                >
+                  <i class="fa-solid fa-volume-xmark icon-muted"></i>
+                  <i class="fa-solid fa-volume-high icon-unmuted"></i>
                 </button>
               </div>
               <div class="video-meta">
                 <div>
-                  <span>03</span>
-                  <h3>RITMO / VYSH</h3>
+                  <span>01</span>
+                  <h3>PORTRAIT / VYSH</h3>
                 </div>
-                <p>Motion / design / pós</p>
+                <p>Direção / captação / edição</p>
               </div>
             </article>
 
-            <article class="video-card" data-index="3">
+            <article class="video-card is-active" data-index="0">
               <div class="video-frame">
-                <div class="video-poster poster-four">
-                  <span class="poster-tag">FILME / 004</span>
-                  <strong>RAW<br />STORY</strong>
-                  <i>REEL / EDITORIAL + SOCIAL</i>
-                </div>
                 <video
                   class="portfolio-video"
                   playsinline
-                  muted
                   loop
                   preload="metadata"
                 >
@@ -358,17 +365,26 @@
                 <button
                   class="video-play"
                   type="button"
-                  aria-label="Reproduzir vídeo 04"
+                  aria-label="Reproduzir vídeo 01"
                 >
                   PLAY ↗
+                </button>
+                <button
+                  class="video-mute"
+                  type="button"
+                  aria-label="Ativar som"
+                  title="Ativar som"
+                >
+                  <i class="fa-solid fa-volume-xmark icon-muted"></i>
+                  <i class="fa-solid fa-volume-high icon-unmuted"></i>
                 </button>
               </div>
               <div class="video-meta">
                 <div>
-                  <span>04</span>
-                  <h3>EDITORIAL / VYSH</h3>
+                  <span>01</span>
+                  <h3>PORTRAIT / VYSH</h3>
                 </div>
-                <p>Social / campanha / filme</p>
+                <p>Direção / captação / edição</p>
               </div>
             </article>
           </div>
@@ -388,7 +404,9 @@
             <span class="news-mini">THE VYSH DAILY</span>
             <span class="news-rule"></span>
           </div>
-          <h2>ÚLTIMAS<br /><span>NOTÍCIAS</span></h2>
+          <h2>
+            ÚLTIMAS<br /><span>NOTÍCIAS</span><span class="span-vysh">.</span>
+          </h2>
           <div class="news-dateline">
             <span>EDIÇÃO DIGITAL</span>
             <span>VOL. 01 / VYSH</span>
@@ -455,7 +473,7 @@
         </div>
 
         <div class="contact-intro reveal-on-scroll">
-          <h3>VAMOS<br /><em>CRIAR.</em></h3>
+          <h3>VAMOS<br /><em> CRIAR </em> <span class="span-vysh">.</span></h3>
           <p>
             Substitua os placeholders abaixo pelos canais oficiais do cliente.
           </p>
@@ -464,33 +482,33 @@
         <div class="contact-list">
           <a
             class="contact-card reveal-on-scroll"
-            href="https://instagram.com/SEU_INSTAGRAM"
+            href="https://instagram.com/vysh.com.br"
             target="_blank"
             rel="noopener"
           >
-            <span class="contact-num">01</span>
+            <span class="contact-num"></span>
             <span class="contact-type">INSTAGRAM</span>
-            <strong>@SEU_INSTAGRAM</strong>
+            <strong>@vysh.com.br</strong>
             <span class="contact-arrow">↗</span>
           </a>
           <a
             class="contact-card reveal-on-scroll"
-            href="https://wa.me/5500000000000"
+            href="https://wa.me/5516991301661"
             target="_blank"
             rel="noopener"
           >
-            <span class="contact-num">02</span>
+            <span class="contact-num"></span>
             <span class="contact-type">WHATSAPP</span>
-            <strong>+55 (00) 00000-0000</strong>
+            <strong>+55 (16) 99130-1661</strong>
             <span class="contact-arrow">↗</span>
           </a>
           <a
             class="contact-card reveal-on-scroll"
-            href="mailto:vysh.produtoramarketing@gmail.com"
+            href="mailto:victor.maruyama.ferreira@outlook.com"
           >
-            <span class="contact-num">03</span>
+            <span class="contact-num"></span>
             <span class="contact-type">E-MAIL</span>
-            <strong>vysh.produtoramarketing@gmail.com</strong>
+            <strong>victor.maruyama.ferreira@outlook.com</strong>
             <span class="contact-arrow">↗</span>
           </a>
         </div>
