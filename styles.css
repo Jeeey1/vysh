@@ -28,7 +28,11 @@ body {
   font-family: var(--system);
   font-weight: 400;
   overflow-x: hidden;
-  cursor: none;
+}
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
 }
 a {
   color: inherit;
@@ -494,7 +498,6 @@ body.site-ready .site {
   overflow: hidden;
 }
 
-/* Criamos a camada de fundo independente */
 .banner-f-main::before {
   content: "";
   position: absolute;
@@ -503,13 +506,19 @@ body.site-ready .site {
   width: 100%;
   height: 100%;
 
-  /* Imagem de fundo e opacidade aplicadas aqui */
-  background: url("assets/images/background.jpeg") bottom no-repeat;
+  background: url("assets/images/background.jpeg") center bottom no-repeat;
   background-size: cover;
   opacity: 0.5;
 
-  /* Coloca a imagem atrás de todo o conteúdo da section */
   z-index: 0;
+}
+
+@media (max-width: 900px) {
+  .banner-f-main::before {
+    background-position: center bottom;
+    background-size: cover;
+    opacity: 0.35;
+  }
 }
 
 /* Garante que o conteúdo fique visível acima da imagem */
@@ -1127,7 +1136,8 @@ body.site-ready .site {
   max-width: none;
   margin-inline: auto;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
+  scroll-snap-type: x mandatory;
 }
 .reel-viewport.is-dragging {
   cursor: grabbing;
@@ -1135,12 +1145,13 @@ body.site-ready .site {
 .reel-track {
   display: flex;
   gap: 20px;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
 }
 .video-card {
   flex: 0 0 clamp(220px, 24vw, 300px);
   min-width: 0;
+  scroll-snap-align: start;
 }
 .video-frame {
   position: relative;
@@ -1173,18 +1184,18 @@ body.site-ready .site {
   background: #000;
   opacity: 1;
 }
-/* Botão de play/pause — sempre visível e clicável */
+
+/* Botão de play/pause — canto inferior esquerdo */
 .video-play {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  bottom: 12px;
+  left: 12px;
   z-index: 6;
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   display: grid;
   place-items: center;
-  transform: translate(-50%, -50%);
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.62);
@@ -1203,7 +1214,7 @@ body.site-ready .site {
 .video-play:hover {
   background: rgba(255, 255, 255, 0.92);
   color: #000;
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: scale(1.08);
 }
 
 /* Quando o vídeo está tocando, o botão fica translúcido mas continua clicável */
@@ -1215,10 +1226,10 @@ body.site-ready .site {
   opacity: 1;
 }
 
-.video-play:hover {
-  background: rgba(255, 255, 255, 0.92);
-  color: #000;
-  transform: translate(-50%, -50%) scale(1.05);
+/* Botão de play/pause que fica visível quando o vídeo está pausado */
+.video-card:not(.is-playing) .video-play {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .video-meta {
@@ -1257,20 +1268,14 @@ body.site-ready .site {
   letter-spacing: 0.18em;
 }
 
-/* Botão de play/pause que fica visível quando o vídeo está pausado */
-.video-card:not(.is-playing) .video-play {
-  opacity: 1;
-  pointer-events: auto;
-}
-
 /* Botão de mute/volume */
 .video-mute {
   position: absolute;
   bottom: 12px;
   right: 12px;
   z-index: 7;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   display: grid;
   place-items: center;
@@ -1291,20 +1296,15 @@ body.site-ready .site {
 .video-mute:hover {
   background: rgba(255, 255, 255, 0.92);
   color: #000;
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 .video-mute.is-muted {
   opacity: 0.6;
 }
 
-/* Garantir que o vídeo não capture eventos quando o play button está visível */
-.video-frame {
-  position: relative;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #060606;
+.video-mute i {
+  font-size: 16px;
 }
 
 .video-frame .portfolio-video {
@@ -1317,11 +1317,6 @@ body.site-ready .site {
   background: #000;
   opacity: 1;
   z-index: 1;
-}
-
-/* O botão de play fica acima do vídeo */
-.video-play {
-  z-index: 6;
 }
 
 /* O botão de mute fica acima do vídeo */
@@ -1471,14 +1466,19 @@ body.site-ready .site {
 .news-masthead h2 {
   margin: 55px 10px 10px 30px;
   text-align: center;
-  font: 500 clamp(72px, 12vw, 170px)/0.73 var(--mono);
-  /* letter-spacing: -0.04em; */
+  font: 500 clamp(48px, 12vw, 170px) / 0.73 var(--mono);
+  letter-spacing: -0.02em;
   text-shadow: 0 0 0.01em currentColor;
   text-transform: uppercase;
   color: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: normal;
+  max-width: 100%;
 }
 .news-masthead h2 span {
   -webkit-text-stroke-color: rgba(218, 216, 208, 0.68);
+  display: inline-block;
+  max-width: 100%;
 }
 .news-dateline {
   display: flex;
@@ -1927,6 +1927,11 @@ body.site-ready .site {
   .news-video-wrap {
     border-top: 0;
   }
+
+  .instagram-placeholder {
+    max-width: 420px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1942,6 +1947,11 @@ body.site-ready .site {
   .banner-mark {
     display: none;
   }
+  .banner-f-main::before {
+    background-position: center bottom;
+    background-size: cover;
+    opacity: 0.35;
+  }
   .section-heading {
     grid-template-columns: 1fr;
   }
@@ -1955,12 +1965,26 @@ body.site-ready .site {
   .contact-card {
     grid-template-columns: 40px 110px 1fr auto;
   }
+  .about-photo-wrap {
+    min-height: auto;
+  }
+  .reel-toolbar {
+    grid-template-columns: 60px 1fr auto;
+    gap: 12px;
+  }
+  .reel-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .news-masthead h2 {
+    margin: 40px 8px 8px 8px;
+    font-size: clamp(56px, 14vw, 130px);
+    letter-spacing: -0.025em;
+    line-height: 0.75;
+  }
 }
 
 @media (max-width: 600px) {
-  body {
-    cursor: auto;
-  }
   .cursor,
   .cursor-ring {
     display: none;
@@ -2000,10 +2024,16 @@ body.site-ready .site {
     font-size: 8px;
   }
   .banner-title {
-    font-size: 18vw;
+    font-size: clamp(48px, 18vw, 120px);
   }
   .banner-description {
     font-size: 11px;
+  }
+
+  .banner-f-main::before {
+    background-position: 65% bottom;
+    background-size: cover;
+    opacity: 0.28;
   }
   .section-heading h2 {
     font-size: 10vw;
@@ -2047,7 +2077,8 @@ body.site-ready .site {
   .contact-card strong {
     grid-column: 2;
     grid-row: 2;
-    font-size: 7vw;
+    font-size: 5.5vw;
+    word-break: break-word;
   }
   .contact-arrow {
     grid-column: 3;
@@ -2057,7 +2088,10 @@ body.site-ready .site {
     padding-top: 95px;
   }
   .news-masthead h2 {
-    font-size: 19vw;
+    margin: 35px 6px 6px 6px;
+    font-size: clamp(40px, 15vw, 90px);
+    letter-spacing: -0.03em;
+    line-height: 0.78;
   }
   .news-dateline {
     flex-direction: column;
@@ -2074,6 +2108,15 @@ body.site-ready .site {
   .news-footer {
     flex-direction: column;
     gap: 8px;
+  }
+  .video-play {
+    width: 40px;
+    height: 40px;
+    font-size: 10px;
+  }
+  .video-mute {
+    width: 34px;
+    height: 34px;
   }
 }
 

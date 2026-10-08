@@ -40,7 +40,12 @@ enterButton?.addEventListener("click", launchPortfolio);
 const cursor = document.querySelector(".cursor");
 const ring = document.querySelector(".cursor-ring");
 
-if (window.matchMedia("(pointer:fine)").matches) {
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+if (hasFinePointer && !prefersReducedMotion) {
   document.body.classList.add("cursor-ready");
 
   window.addEventListener("pointermove", (event) => {
@@ -62,6 +67,10 @@ if (window.matchMedia("(pointer:fine)").matches) {
       document.body.classList.remove("cursor-link");
     }
   });
+} else {
+  // Esconde os elementos de cursor customizado quando não aplicáveis
+  if (cursor) cursor.style.display = "none";
+  if (ring) ring.style.display = "none";
 }
 
 /* ---------------------------------------------------------
@@ -127,6 +136,9 @@ let activeVideoIndex = 0;
 let dragStartX = 0;
 let dragDeltaX = 0;
 let dragging = false;
+let dragStartTime = 0;
+let lastPointerX = 0;
+let velocity = 0;
 
 if (reelTotal)
   reelTotal.textContent = String(reelCards.length).padStart(2, "0");
@@ -300,7 +312,6 @@ reelCards.forEach((card) => {
 });
 
 reelViewport?.addEventListener("pointerdown", (event) => {
-  // Ignora se o clique foi em um botão
   if (
     event.target.closest(".video-play") ||
     event.target.closest(".video-mute")
@@ -310,27 +321,65 @@ reelViewport?.addEventListener("pointerdown", (event) => {
 
   dragging = true;
   dragStartX = event.clientX;
+  lastPointerX = event.clientX;
   dragDeltaX = 0;
+  dragStartTime = performance.now();
+  velocity = 0;
 
   reelViewport.classList.add("is-dragging");
+  reelViewport.setPointerCapture?.(event.pointerId);
 });
 
 reelViewport?.addEventListener("pointermove", (event) => {
   if (!dragging) return;
+
+  const now = performance.now();
+  const dt = now - dragStartTime;
+
   dragDeltaX = event.clientX - dragStartX;
+
+  // Calcula velocidade em px/ms
+  if (dt > 0) {
+    velocity = (event.clientX - lastPointerX) / dt;
+  }
+
+  lastPointerX = event.clientX;
+  dragStartTime = now;
 });
 
 function endDrag() {
   if (!dragging) return;
 
-  const didSwipe = Math.abs(dragDeltaX) > 60;
-
   dragging = false;
   reelViewport.classList.remove("is-dragging");
 
+  const SWIPE_DISTANCE = 60; // px mínimos para considerar swipe
+  const SWIPE_VELOCITY = 0.5; // px/ms mínimos para considerar flick rápido
+
+  const didSwipe =
+    Math.abs(dragDeltaX) > SWIPE_DISTANCE ||
+    Math.abs(velocity) > SWIPE_VELOCITY;
+
   if (didSwipe) {
-    goToVideo(activeVideoIndex + (dragDeltaX < 0 ? 1 : -1));
+    // Direção: se a velocidade for significativa, usa ela; senão, usa a distância
+    const direction =
+      Math.abs(velocity) > SWIPE_VELOCITY
+        ? velocity < 0
+          ? 1
+          : -1
+        : dragDeltaX < 0
+          ? 1
+          : -1;
+
+    goToVideo(activeVideoIndex + direction);
+  } else {
+    // Snap de volta ao card ativo atual
+    updateReel();
   }
+
+  // Reseta para o próximo gesto
+  dragDeltaX = 0;
+  velocity = 0;
 }
 
 reelViewport?.addEventListener("pointerup", endDrag);
