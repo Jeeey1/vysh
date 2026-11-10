@@ -9,7 +9,7 @@
   --paper: #dad8d0;
   --paper-ink: #151515;
   --chrome: #b8b8b8;
-  --content: min(1240px, calc(100vw - 48px));
+  --content: min(1440px, calc(100vw - 64px));
   --mono: "Special Elite", "Courier Prime", "Courier New", monospace;
   --system: "Special Elite", "Courier Prime", "Courier New", monospace;
 }
@@ -141,7 +141,7 @@ body.cursor-link .cursor-ring {
   display: flex;
   justify-content: space-between;
   color: rgba(255, 255, 255, 0.28);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -328,7 +328,7 @@ body.cursor-link .cursor-ring {
   opacity: 0.8;
 }
 .splash-prompt {
-  font: 700 11px/1 var(--system);
+  font: 700 15px/1 var(--system);
   letter-spacing: 0.25em;
   color: rgba(255, 255, 255, 0.58);
   display: flex;
@@ -384,7 +384,7 @@ body.site-ready .site {
   backdrop-filter: blur(6px);
 }
 .wordmark {
-  font: 700 15px/1 var(--system);
+  font: 700 18px/1 var(--system);
   letter-spacing: 0.2em;
 }
 .wordmark span {
@@ -393,7 +393,7 @@ body.site-ready .site {
 .main-nav {
   display: flex;
   gap: 28px;
-  font-size: 10px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
 }
@@ -413,7 +413,7 @@ body.site-ready .site {
 }
 .header-index {
   justify-self: end;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.18em;
 }
 .section-pad {
@@ -477,7 +477,7 @@ body.site-ready .site {
   border-top: 1px solid var(--line);
   padding-top: 12px;
   color: rgba(255, 255, 255, 0.42);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -533,7 +533,7 @@ body.site-ready .site {
 .eyebrow {
   margin: 0 0 28px;
   color: #747474;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.28em;
 }
 .banner-title {
@@ -555,7 +555,7 @@ body.site-ready .site {
   max-width: 420px;
   margin: 42px 0 0;
   color: #858585;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.8;
 }
 .banner-mark {
@@ -610,12 +610,12 @@ body.site-ready .site {
 }
 .section-num {
   color: #666;
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.18em;
 }
 .section-heading p {
   margin: 0;
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.7;
   color: #707070;
 }
@@ -855,7 +855,7 @@ body.site-ready .site {
 
   z-index: 5;
 
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.2em;
 
   color: rgba(255, 255, 255, 0.75);
@@ -912,7 +912,7 @@ body.site-ready .site {
 }
 
 .photo-placeholder small {
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.16em;
   color: #555;
 }
@@ -1005,7 +1005,7 @@ body.site-ready .site {
 
 .about-kicker {
   color: #fff;
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.18em;
   margin-bottom: 28px;
 }
@@ -1032,7 +1032,7 @@ body.site-ready .site {
 
   color: #a8a8a8;
 
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.7;
 }
 
@@ -1043,7 +1043,7 @@ body.site-ready .site {
 
   color: #6e6e6e;
 
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -1062,7 +1062,7 @@ body.site-ready .site {
 
   color: #535353;
 
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 
@@ -1088,13 +1088,13 @@ body.site-ready .site {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  font-size: 11px;
+  font-size: 15px;
   letter-spacing: 0.12em;
   color: #555;
 }
 .reel-counter strong {
   color: #e3e3e3;
-  font-size: 18px;
+  font-size: 22px;
 }
 .reel-progress {
   height: 1px;
@@ -1200,7 +1200,7 @@ body.site-ready .site {
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.62);
   color: #fff;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.04em;
   cursor: none;
@@ -1247,24 +1247,24 @@ body.site-ready .site {
 }
 .video-meta span {
   color: #555;
-  font-size: 9px;
+  font-size: 13px;
 }
 .video-meta h3 {
   margin: 0;
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.12em;
 }
 .video-meta p {
   margin: 0;
   color: #575757;
-  font-size: 9px;
+  font-size: 13px;
 }
 .reel-note {
   display: flex;
   justify-content: space-between;
   padding-top: 13px;
   color: #515151;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.18em;
 }
 
@@ -1283,7 +1283,7 @@ body.site-ready .site {
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.62);
   color: #fff;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1;
   cursor: none;
   backdrop-filter: blur(8px);
@@ -1304,7 +1304,7 @@ body.site-ready .site {
 }
 
 .video-mute i {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .video-frame .portfolio-video {
@@ -1379,7 +1379,7 @@ body.site-ready .site {
   max-width: 270px;
   margin: 0 0 12px;
   color: #666;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.7;
 }
 .contact-list {
@@ -1419,11 +1419,11 @@ body.site-ready .site {
 }
 .contact-num {
   color: #4f4f4f;
-  font-size: 9px;
+  font-size: 13px;
 }
 .contact-type {
   color: #666;
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.16em;
 }
 .contact-card strong {
@@ -1432,7 +1432,7 @@ body.site-ready .site {
 }
 .contact-arrow {
   color: #999;
-  font-size: 18px;
+  font-size: 22px;
 }
 
 /* =========================================================
@@ -1460,7 +1460,7 @@ body.site-ready .site {
   background: rgba(218, 216, 208, 0.55);
 }
 .news-mini {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.22em;
 }
 .news-masthead h2 {
@@ -1486,7 +1486,7 @@ body.site-ready .site {
   gap: 12px;
   border-top: 1px solid rgba(218, 216, 208, 0.35);
   padding: 8px 0;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.18em;
 }
 .news-paper {
@@ -1517,7 +1517,7 @@ body.site-ready .site {
 }
 .news-kicker,
 .news-side-label {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.17em;
   border-bottom: 1px solid rgba(0, 0, 0, 0.26);
   padding-bottom: 8px;
@@ -1531,7 +1531,7 @@ body.site-ready .site {
 .news-column--left p,
 .news-column--right p {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.65;
   margin: 0;
   color: #343434;
@@ -1540,7 +1540,7 @@ body.site-ready .site {
   margin-top: 34px;
   padding-top: 10px;
   border-top: 1px solid rgba(0, 0, 0, 0.2);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.14em;
 }
 .news-video-wrap {
@@ -1549,7 +1549,7 @@ body.site-ready .site {
 }
 .news-video-label {
   margin-bottom: 9px;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 .instagram-placeholder {
@@ -1580,7 +1580,7 @@ body.site-ready .site {
 .instagram-placeholder span {
   position: relative;
   z-index: 2;
-  font: 700 18px/1 var(--mono);
+  font: 700 22px/1 var(--mono);
   letter-spacing: -0.04em;
   max-width: 220px;
 }
@@ -1589,7 +1589,7 @@ body.site-ready .site {
   z-index: 2;
   max-width: 250px;
   color: #797979;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.08em;
 }
@@ -1618,7 +1618,7 @@ body.site-ready .site {
   margin-top: 28px;
   padding-top: 9px;
   border-top: 1px solid rgba(0, 0, 0, 0.25);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 .news-footer {
@@ -1629,7 +1629,7 @@ body.site-ready .site {
   padding-top: 12px;
   margin-top: 12px;
   color: #6e6e6e;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.17em;
 }
 .news-footer a:hover {
@@ -2001,7 +2001,7 @@ body.site-ready .site {
   .splash-meta--top {
     top: 18px;
     left: 17px;
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: 0.16em;
   }
   .splash-meta--left,
@@ -2011,7 +2011,7 @@ body.site-ready .site {
   .splash-bottom {
     bottom: 18px;
     width: calc(100% - 34px);
-    font-size: 8px;
+    font-size: 12px;
   }
   .button-stage {
     width: min(78vw, 300px);
@@ -2021,13 +2021,13 @@ body.site-ready .site {
     padding-bottom: 35px;
   }
   .banner-topline {
-    font-size: 8px;
+    font-size: 12px;
   }
   .banner-title {
     font-size: clamp(48px, 18vw, 120px);
   }
   .banner-description {
-    font-size: 11px;
+    font-size: 15px;
   }
 
   .banner-f-main::before {
@@ -2112,7 +2112,7 @@ body.site-ready .site {
   .video-play {
     width: 40px;
     height: 40px;
-    font-size: 10px;
+    font-size: 14px;
   }
   .video-mute {
     width: 34px;
@@ -2129,4 +2129,51 @@ body.site-ready .site {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+
+/* =========================================================
+   TELAS GRANDES (desktop wide / 2K / 4K)
+   ========================================================= */
+@media (min-width: 1500px) {
+  :root {
+    --content: min(1600px, calc(100vw - 120px));
+  }
+  .wordmark { font-size: 18px; }
+  .main-nav, .header-index { font-size: 13px; }
+  .splash-meta, .splash-bottom, .splash-prompt { font-size: 13px; }
+  .banner-topline, .banner-footer { font-size: 13px; }
+  .eyebrow { font-size: 13px; }
+  .banner-description { font-size: 18px; max-width: 520px; }
+  .section-heading p { font-size: 16px; }
+  .section-num { font-size: 13px; }
+  .about-kicker { font-size: 13px; }
+  .about-lead { font-size: 20px; max-width: 640px; }
+  .about-body { font-size: 16px; max-width: 640px; }
+  .about-signature { font-size: 12px; max-width: 640px; }
+  .photo-caption { font-size: 12px; }
+  .video-card { flex-basis: clamp(260px, 22vw, 360px); }
+  .video-meta h3 { font-size: 15px; }
+  .video-meta span, .video-meta p { font-size: 12px; }
+  .reel-note, .reel-counter { font-size: 12px; }
+  .contact-intro p { font-size: 15px; max-width: 340px; }
+  .contact-num, .contact-type { font-size: 13px; }
+  .news-mini { font-size: 12px; }
+  .news-dateline { font-size: 11px; }
+  .news-kicker, .news-side-label, .news-byline,
+  .news-video-label, .news-column--right a { font-size: 12px; }
+  .news-column--left p, .news-column--right p { font-size: 17px; }
+  .instagram-placeholder small { font-size: 12px; }
+  .news-footer { font-size: 12px; }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --content: min(2000px, calc(100vw - 200px));
+  }
+  .banner-description { font-size: 22px; max-width: 640px; }
+  .about-lead { font-size: 24px; max-width: 760px; }
+  .about-body { font-size: 19px; max-width: 760px; }
+  .section-heading p { font-size: 19px; }
+  .news-column--left p, .news-column--right p { font-size: 20px; }
 }
