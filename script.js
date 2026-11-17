@@ -190,9 +190,6 @@ function syncVideoState() {
     const isActive = index === activeVideoIndex;
     card.classList.toggle("is-active", isActive);
 
-    if (!isActive) {
-      pauseCard(card);
-    }
   });
 }
 
@@ -237,16 +234,6 @@ async function toggleVideo(card) {
   }
 
   if (video.paused) {
-    // Pausa TODOS os outros vídeos antes de dar play neste
-    reelCards.forEach((otherCard) => {
-      if (otherCard === card) return;
-      const otherVideo = otherCard.querySelector(".portfolio-video");
-      if (otherVideo && !otherVideo.paused) {
-        otherVideo.pause();
-        setVideoButtonState(otherCard, false);
-      }
-    });
-
     try {
       await video.play();
       setVideoButtonState(card, true);
@@ -421,3 +408,36 @@ window.addEventListener("DOMContentLoaded", () => {
   // Video cards remain paused until the user explicitly starts one.
   updateReel();
 });
+
+/* ---------------------------------------------------------
+   Autoplay: todos os vídeos juntos, sem som, ao chegar na seção
+   --------------------------------------------------------- */
+function playMuted(video) {
+  if (!video) return;
+  video.muted = true;
+  const p = video.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+function initSectionAutoplay(section, getVideos) {
+  if (!section) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        getVideos().forEach((video) => {
+          if (entry.isIntersecting) playMuted(video);
+          else video.pause();
+        });
+      });
+    },
+    { threshold: 0.25 },
+  );
+  observer.observe(section);
+}
+
+initSectionAutoplay(document.getElementById("videos"), () => [
+  ...document.querySelectorAll("#videos .portfolio-video"),
+]);
+initSectionAutoplay(document.getElementById("newsVideoWrap"), () =>
+  [document.getElementById("newsVideo")].filter(Boolean),
+);
