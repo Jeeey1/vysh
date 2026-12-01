@@ -2531,3 +2531,20 @@ body.site-ready .site {
 #banner .banner-copy .banner-description {
   margin: 10px 0 0 !important;
 }
+
+/* =========================================================
+   ÚLTIMAS NOTÍCIAS — VÍDEO SEM CORTES
+   ========================================================= */
+
+.news-video {
+  background: #090909;
+  overflow: hidden;
+}
+
+.news-video-el {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
