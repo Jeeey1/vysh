@@ -2469,3 +2469,65 @@ body.site-ready .site {
     transform: translateX(70%);
   }
 }
+
+/* =========================================================
+   AJUSTES — ESPAÇAMENTO DOS TÍTULOS
+   ========================================================= */
+
+/* 1. Banner inicial: espaçamento uniforme entre os textos */
+.banner-copy {
+  gap: 28px;
+}
+
+.banner-copy .eyebrow {
+  margin: 0;
+}
+
+.banner-copy .banner-title {
+  margin: 0;
+}
+
+.banner-copy .banner-description {
+  margin: 0;
+}
+
+/* 2. Notícias: distância entre as duas linhas do título */
+.news-masthead h2 {
+  line-height: 0.95;
+}
+
+/* Banner — espaçamento vertical simétrico */
+.banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+/* =========================================================
+   CORREÇÃO FINAL — ESPAÇAMENTO VISUAL DO BANNER
+   ========================================================= */
+
+#banner .banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+/* Espaço visual entre o texto superior e VYSH */
+#banner .banner-copy .eyebrow {
+  margin: 0 0 74px !important;
+}
+
+/* Título central */
+#banner .banner-copy .banner-title {
+  margin: 0 !important;
+}
+
+/* Espaço visual entre VYSH e o subtítulo */
+#banner .banner-copy .banner-description {
+  margin: 10px 0 0 !important;
+}
