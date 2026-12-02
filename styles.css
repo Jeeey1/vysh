@@ -2808,3 +2808,8 @@ body.site-ready .site {
     transform: none;
   }
 }
+
+/* Carrossel: esconde as setas quando todos os vídeos já cabem na tela */
+.reel-controls[hidden] {
+  display: none;
+}

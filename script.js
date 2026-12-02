@@ -122,23 +122,75 @@ function initAutomaticGlitches() {
 
 /* ---------------------------------------------------------
    Video carousel — horizontal reels / 9:16
+   ---------------------------------------------------------
+   PARA ADICIONAR UM VÍDEO: coloque o arquivo em assets/videos/
+   e acrescente uma linha na lista abaixo. Os cards, o contador,
+   a barra de progresso e as setas se ajustam sozinhos.
    --------------------------------------------------------- */
+const PORTFOLIO_VIDEOS = [
+  "assets/videos/video1.mp4",
+  "assets/videos/video2.mp4",
+  "assets/videos/video3.mp4",
+  "assets/videos/video4.mp4",
+  "assets/videos/video5.mp4",
+  "assets/videos/video6.mp4",
+  "assets/videos/video7.mp4",
+];
+
 const reelViewport = document.getElementById("reelViewport");
 const reelTrack = document.getElementById("reelTrack");
-const reelCards = [...document.querySelectorAll(".video-card")];
+const reelControls = document.querySelector(".reel-controls");
 const previousVideo = document.getElementById("prevVideo");
 const nextVideo = document.getElementById("nextVideo");
 const reelCurrent = document.getElementById("reelCurrent");
 const reelTotal = document.getElementById("reelTotal");
 const reelProgress = document.getElementById("reelProgress");
 
-let activeVideoIndex = 0;
+function buildReelCards() {
+  if (!reelTrack) return;
+  reelTrack.innerHTML = "";
+
+  PORTFOLIO_VIDEOS.forEach((src, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    const card = document.createElement("article");
+    card.className = "video-card";
+    card.dataset.index = String(index);
+    card.innerHTML = `
+      <div class="video-frame">
+        <video class="portfolio-video" playsinline loop muted preload="metadata">
+          <source src="${src}" type="video/mp4" />
+        </video>
+        <button class="video-play" type="button" aria-label="Reproduzir vídeo ${number}">PLAY ↗</button>
+        <button class="video-mute" type="button" aria-label="Ativar som" title="Ativar som">
+          <i class="fa-solid fa-volume-xmark icon-muted"></i>
+          <i class="fa-solid fa-volume-high icon-unmuted"></i>
+        </button>
+      </div>`;
+    reelTrack.appendChild(card);
+  });
+}
+
+buildReelCards();
+
+const reelCards = [...document.querySelectorAll(".video-card")];
+
+// "position" = quantos cards o carrossel já avançou (0 = início)
+let position = 0;
+let currentOffset = 0;
+
+// Estado do arraste
+let dragging = false;
+let dragMoved = false;
+let suppressClick = false;
 let dragStartX = 0;
 let dragDeltaX = 0;
-let dragging = false;
-let dragStartTime = 0;
+let dragBaseOffset = 0;
 let lastPointerX = 0;
+let lastMoveTime = 0;
 let velocity = 0;
+
+const DRAG_THRESHOLD = 6; // px antes de considerar que é um arraste (e não um clique)
+const SWIPE_VELOCITY = 0.5; // px/ms para considerar um "flick" rápido
 
 if (reelTotal)
   reelTotal.textContent = String(reelCards.length).padStart(2, "0");
@@ -149,6 +201,19 @@ function getCardStep() {
   const style = window.getComputedStyle(reelTrack);
   const gap = parseFloat(style.gap) || 0;
   return firstCard.getBoundingClientRect().width + gap;
+}
+
+function getMaxTrackOffset() {
+  if (!reelTrack || !reelViewport) return 0;
+  return Math.max(0, reelTrack.scrollWidth - reelViewport.clientWidth);
+}
+
+// Última posição que ainda muda algo na tela. Evita "cliques mortos"
+// quando os últimos cards já estão todos visíveis.
+function getMaxPosition() {
+  const step = getCardStep();
+  if (!step) return 0;
+  return Math.max(0, Math.ceil(getMaxTrackOffset() / step - 0.01));
 }
 
 function setVideoButtonState(card, isPlaying) {
@@ -178,60 +243,43 @@ function setMuteButtonState(card, isMuted) {
   muteButton.setAttribute("title", isMuted ? "Ativar som" : "Desativar som");
 }
 
-function pauseCard(card) {
-  const video = card.querySelector(".portfolio-video");
-  if (!video) return;
-  video.pause();
-  setVideoButtonState(card, false);
-}
-
-function syncVideoState() {
-  reelCards.forEach((card, index) => {
-    const isActive = index === activeVideoIndex;
-    card.classList.toggle("is-active", isActive);
-
-  });
-}
-
-function getMaxTrackOffset() {
-  if (!reelTrack || !reelViewport) return 0;
-  return Math.max(0, reelTrack.scrollWidth - reelViewport.clientWidth);
-}
-
 function updateReel() {
   if (!reelTrack) return;
 
   const step = getCardStep();
-  const targetOffset = Math.min(activeVideoIndex * step, getMaxTrackOffset());
+  const maxPosition = getMaxPosition();
+  position = Math.min(position, maxPosition);
 
-  reelTrack.style.transform = `translate3d(${-targetOffset}px, 0, 0)`;
+  currentOffset = Math.min(position * step, getMaxTrackOffset());
+  reelTrack.style.transform = `translate3d(${-currentOffset}px, 0, 0)`;
 
   if (reelCurrent) {
-    reelCurrent.textContent = String(activeVideoIndex + 1).padStart(2, "0");
+    reelCurrent.textContent = String(position + 1).padStart(2, "0");
   }
 
   if (reelProgress) {
-    reelProgress.style.width = `${((activeVideoIndex + 1) / reelCards.length) * 100}%`;
+    const progress = maxPosition > 0 ? (position + 1) / (maxPosition + 1) : 1;
+    reelProgress.style.width = `${progress * 100}%`;
   }
 
-  syncVideoState();
+  // Se todos os vídeos já cabem na tela, as setas não fazem sentido
+  if (reelControls) reelControls.hidden = maxPosition === 0;
 }
 
-function goToVideo(index) {
+function goToPosition(index, wrap = true) {
   if (!reelCards.length) return;
-  activeVideoIndex = (index + reelCards.length) % reelCards.length;
+  const total = getMaxPosition() + 1;
+
+  position = wrap
+    ? ((index % total) + total) % total
+    : Math.min(Math.max(index, 0), total - 1);
+
   updateReel();
 }
 
 async function toggleVideo(card) {
   const video = card.querySelector(".portfolio-video");
   if (!video) return;
-
-  const index = Number(card.dataset.index || 0);
-
-  if (index !== activeVideoIndex) {
-    goToVideo(index);
-  }
 
   if (video.paused) {
     try {
@@ -255,8 +303,8 @@ function toggleMute(card) {
   setMuteButtonState(card, video.muted);
 }
 
-previousVideo?.addEventListener("click", () => goToVideo(activeVideoIndex - 1));
-nextVideo?.addEventListener("click", () => goToVideo(activeVideoIndex + 1));
+previousVideo?.addEventListener("click", () => goToPosition(position - 1));
+nextVideo?.addEventListener("click", () => goToPosition(position + 1));
 
 reelCards.forEach((card) => {
   const playButton = card.querySelector(".video-play");
@@ -286,7 +334,6 @@ reelCards.forEach((card) => {
   // Clique direto no vídeo também alterna play/pause
   video?.addEventListener("click", (event) => {
     event.stopPropagation();
-    if (dragging) return;
     toggleVideo(card);
   });
 
@@ -298,7 +345,9 @@ reelCards.forEach((card) => {
   });
 });
 
+/* --- Arraste / swipe: o carrossel acompanha o dedo ou o mouse --- */
 reelViewport?.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
   if (
     event.target.closest(".video-play") ||
     event.target.closest(".video-mute")
@@ -307,70 +356,97 @@ reelViewport?.addEventListener("pointerdown", (event) => {
   }
 
   dragging = true;
+  dragMoved = false;
+  suppressClick = false;
   dragStartX = event.clientX;
   lastPointerX = event.clientX;
+  lastMoveTime = performance.now();
   dragDeltaX = 0;
-  dragStartTime = performance.now();
   velocity = 0;
-
-  reelViewport.classList.add("is-dragging");
-  reelViewport.setPointerCapture?.(event.pointerId);
+  dragBaseOffset = currentOffset;
 });
 
 reelViewport?.addEventListener("pointermove", (event) => {
   if (!dragging) return;
 
-  const now = performance.now();
-  const dt = now - dragStartTime;
-
   dragDeltaX = event.clientX - dragStartX;
 
-  // Calcula velocidade em px/ms
-  if (dt > 0) {
-    velocity = (event.clientX - lastPointerX) / dt;
+  // Só vira "arraste" depois de mover alguns pixels; antes disso é um clique
+  if (!dragMoved) {
+    if (Math.abs(dragDeltaX) < DRAG_THRESHOLD) return;
+    dragMoved = true;
+    reelViewport.classList.add("is-dragging");
+    reelViewport.setPointerCapture?.(event.pointerId);
+    reelTrack.style.transition = "none";
   }
 
+  const now = performance.now();
+  const dt = now - lastMoveTime;
+  if (dt > 0) velocity = (event.clientX - lastPointerX) / dt;
   lastPointerX = event.clientX;
-  dragStartTime = now;
+  lastMoveTime = now;
+
+  // Resistência elástica nas pontas
+  const maxOffset = getMaxTrackOffset();
+  const raw = dragBaseOffset - dragDeltaX;
+  let offset = raw;
+  if (raw < 0) offset = raw * 0.35;
+  else if (raw > maxOffset) offset = maxOffset + (raw - maxOffset) * 0.35;
+
+  reelTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
 });
 
 function endDrag() {
   if (!dragging) return;
-
   dragging = false;
+
+  const moved = dragMoved;
+  dragMoved = false;
   reelViewport.classList.remove("is-dragging");
+  reelTrack.style.transition = "";
 
-  const SWIPE_DISTANCE = 60; // px mínimos para considerar swipe
-  const SWIPE_VELOCITY = 0.5; // px/ms mínimos para considerar flick rápido
+  if (!moved) return;
 
-  const didSwipe =
-    Math.abs(dragDeltaX) > SWIPE_DISTANCE ||
-    Math.abs(velocity) > SWIPE_VELOCITY;
+  // Evita que o fim do arraste dispare um "clique" no vídeo
+  suppressClick = true;
 
-  if (didSwipe) {
-    // Direção: se a velocidade for significativa, usa ela; senão, usa a distância
-    const direction =
-      Math.abs(velocity) > SWIPE_VELOCITY
-        ? velocity < 0
-          ? 1
-          : -1
-        : dragDeltaX < 0
-          ? 1
-          : -1;
+  const step = getCardStep() || 1;
+  // Se parou de mexer antes de soltar, ignora a velocidade antiga
+  const releaseVelocity = performance.now() - lastMoveTime > 80 ? 0 : velocity;
 
-    goToVideo(activeVideoIndex + direction);
+  let target;
+  if (Math.abs(releaseVelocity) > SWIPE_VELOCITY) {
+    target = position + (releaseVelocity < 0 ? 1 : -1);
   } else {
-    // Snap de volta ao card ativo atual
-    updateReel();
+    // Quanto "do próximo card" foi arrastado; passou de ~20% já avança
+    const fraction = position - dragDeltaX / step;
+    target =
+      fraction > position
+        ? Math.floor(fraction + 0.8)
+        : Math.ceil(fraction - 0.8);
   }
 
-  // Reseta para o próximo gesto
+  // No arraste não dá a volta: trava no primeiro/último
+  goToPosition(target, false);
+
   dragDeltaX = 0;
   velocity = 0;
 }
 
 reelViewport?.addEventListener("pointerup", endDrag);
 reelViewport?.addEventListener("pointercancel", endDrag);
+
+reelViewport?.addEventListener(
+  "click",
+  (event) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    event.stopPropagation();
+    event.preventDefault();
+  },
+  true,
+);
+
 window.addEventListener("resize", updateReel);
 
 /* ---------------------------------------------------------
@@ -410,7 +486,11 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---------------------------------------------------------
-   Autoplay: todos os vídeos juntos, sem som, ao chegar na seção
+   Autoplay (sem som)
+   ---------------------------------------------------------
+   Carrossel: só toca o que está de fato visível na tela — a seção
+   precisa estar à vista E o card precisa estar dentro do carrossel.
+   Assim, com 20 vídeos, só 3–4 tocam por vez (leve para o celular).
    --------------------------------------------------------- */
 function playMuted(video) {
   if (!video) return;
@@ -435,9 +515,47 @@ function initSectionAutoplay(section, getVideos) {
   observer.observe(section);
 }
 
-initSectionAutoplay(document.getElementById("videos"), () => [
-  ...document.querySelectorAll("#videos .portfolio-video"),
-]);
+function initReelAutoplay() {
+  const section = document.getElementById("videos");
+  if (!section || !reelViewport || !reelCards.length) return;
+
+  const visibleCards = new Set();
+  let sectionVisible = false;
+
+  const applyPlayback = (card) => {
+    const video = card.querySelector(".portfolio-video");
+    if (!video) return;
+    if (sectionVisible && visibleCards.has(card)) playMuted(video);
+    else video.pause();
+  };
+
+  // Quais cards estão (≥50%) dentro da janela do carrossel
+  const cardObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleCards.add(entry.target);
+        else visibleCards.delete(entry.target);
+        applyPlayback(entry.target);
+      });
+    },
+    { root: reelViewport, threshold: 0.5 },
+  );
+  reelCards.forEach((card) => cardObserver.observe(card));
+
+  // Se a seção inteira está na tela
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        sectionVisible = entry.isIntersecting;
+        reelCards.forEach(applyPlayback);
+      });
+    },
+    { threshold: 0.25 },
+  );
+  sectionObserver.observe(section);
+}
+
+initReelAutoplay();
 initSectionAutoplay(document.getElementById("newsVideoWrap"), () =>
   [document.getElementById("newsVideo")].filter(Boolean),
 );
