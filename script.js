@@ -558,3 +558,83 @@ initReelAutoplay();
 initSectionAutoplay(document.getElementById("newsVideoWrap"), () =>
   [document.getElementById("newsVideo")].filter(Boolean),
 );
+
+/* ---------------------------------------------------------
+   Controles do vídeo de Últimas Notícias
+   --------------------------------------------------------- */
+const newsVideo = document.getElementById("newsVideo");
+const newsVideoWrap = document.getElementById("newsVideoWrap");
+const newsVideoPlay = document.getElementById("newsVideoPlay");
+const newsVideoMute = document.getElementById("newsVideoMute");
+
+function setNewsPlayState(isPlaying) {
+  newsVideoWrap?.classList.toggle("is-playing", isPlaying);
+
+  if (newsVideoPlay) {
+    newsVideoPlay.setAttribute(
+      "aria-label",
+      isPlaying ? "Pausar vídeo" : "Reproduzir vídeo",
+    );
+    newsVideoPlay.setAttribute(
+      "title",
+      isPlaying ? "Pausar vídeo" : "Reproduzir vídeo",
+    );
+  }
+}
+
+function setNewsMuteState(isMuted) {
+  newsVideoMute?.classList.toggle("is-muted", isMuted);
+
+  if (newsVideoMute) {
+    newsVideoMute.setAttribute(
+      "aria-label",
+      isMuted ? "Ativar som" : "Desativar som",
+    );
+    newsVideoMute.setAttribute(
+      "title",
+      isMuted ? "Ativar som" : "Desativar som",
+    );
+  }
+}
+
+async function toggleNewsVideo() {
+  if (!newsVideo) return;
+
+  if (newsVideo.paused) {
+    try {
+      await newsVideo.play();
+    } catch (error) {
+      setNewsPlayState(false);
+      console.warn("Não foi possível reproduzir o vídeo.", error);
+    }
+  } else {
+    newsVideo.pause();
+  }
+}
+
+newsVideoPlay?.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  toggleNewsVideo();
+});
+
+newsVideoMute?.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  if (!newsVideo) return;
+  newsVideo.muted = !newsVideo.muted;
+});
+
+newsVideo?.addEventListener("click", toggleNewsVideo);
+newsVideo?.addEventListener("play", () => setNewsPlayState(true));
+newsVideo?.addEventListener("pause", () => setNewsPlayState(false));
+newsVideo?.addEventListener("ended", () => setNewsPlayState(false));
+newsVideo?.addEventListener("volumechange", () =>
+  setNewsMuteState(newsVideo.muted),
+);
+
+if (newsVideo) {
+  newsVideo.muted = true;
+  setNewsPlayState(!newsVideo.paused);
+  setNewsMuteState(newsVideo.muted);
+}
